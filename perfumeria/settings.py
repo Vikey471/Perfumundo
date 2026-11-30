@@ -154,3 +154,7 @@ LOGOUT_REDIRECT_URL = 'inicio'
 
 # Precio para clientes mayoristas aprobados (% de descuento sobre precio de lista)
 DESCUENTO_MAYORISTA = os.environ.get('DESCUENTO_MAYORISTA', '15')
+
+# Temporada navideña (temporal): intro con video, cinta, nieve y promoción.
+# Para quitarla, pon TEMPORADA_NAVIDAD=False en el .env.
+TEMPORADA_NAVIDAD = os.environ.get('TEMPORADA_NAVIDAD', 'False') == 'True'

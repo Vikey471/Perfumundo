@@ -1,5 +1,7 @@
 from pathlib import Path
 
+from django.conf import settings
+
 from . import negocio
 from .carrito import CLAVE_SESION
 from .models import SECCIONES, SECCIONES_MENU
@@ -9,6 +11,8 @@ from .precios import porcentaje_descuento
 _ESTATICOS = [
     Path(__file__).resolve().parent / 'static' / 'tienda' / 'css' / 'estilos.css',
     Path(__file__).resolve().parent / 'static' / 'tienda' / 'js' / 'animaciones.js',
+    Path(__file__).resolve().parent / 'static' / 'tienda' / 'css' / 'navidad.css',
+    Path(__file__).resolve().parent / 'static' / 'tienda' / 'js' / 'navidad.js',
 ]
 
 
@@ -32,4 +36,5 @@ def tienda(request):
         'descuento_cliente': porcentaje_descuento(request.user),
         'version_estaticos': _version_estaticos(),
         'negocio': negocio.contexto(),
+        'temporada_navidad': settings.TEMPORADA_NAVIDAD,
     }
