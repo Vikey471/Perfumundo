@@ -1,0 +1,38 @@
+{% load static %}
+{% comment %}
+    TEMPORADA NAVIDEÑA (temporal). Sección de promoción navideña en la portada.
+{% endcomment %}
+<section class="xmas-promo" aria-label="Promoción navideña">
+
+    <div class="xmas-promo-card">
+
+        <div class="xmas-promo-ornaments" aria-hidden="true">
+            <span></span><span></span><span></span>
+        </div>
+
+        <div class="xmas-promo-text">
+            <p class="xmas-promo-kicker">Edición navideña</p>
+            <h2>Regala un aroma inolvidable</h2>
+            <p class="xmas-promo-desc">
+                Esta Navidad sorprende con una fragancia. Encuentra opciones para
+                cada persona y cada presupuesto en nuestro catálogo.
+            </p>
+            <div class="xmas-promo-actions">
+                <a href="{% url 'catalogo' %}" class="xmas-btn xmas-btn-primary">Ver regalos</a>
+                <a href="https://wa.me/{{ negocio.whatsapp }}?text={{ 'Hola, quiero información de las promociones navideñas'|urlencode }}"
+                   class="xmas-btn" target="_blank" rel="noopener noreferrer">Pedir asesoría</a>
+            </div>
+        </div>
+
+        <div class="xmas-countdown" data-xmas-countdown aria-live="polite">
+            <p class="xmas-countdown-title">Faltan para Navidad</p>
+            <div class="xmas-countdown-grid">
+                <div><strong data-cd="dias">--</strong><span>días</span></div>
+                <div><strong data-cd="horas">--</strong><span>horas</span></div>
+                <div><strong data-cd="min">--</strong><span>min</span></div>
+            </div>
+        </div>
+
+    </div>
+
+</section>

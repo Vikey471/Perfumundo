@@ -1,0 +1,30 @@
+{% load static %}
+{% comment %}
+    TEMPORADA NAVIDEÑA (temporal). Intro con video al abrir la página.
+    Se muestra una vez por visita (por pestaña). Se quita con TEMPORADA_NAVIDAD=False.
+{% endcomment %}
+<div class="xmas-intro" data-xmas-intro role="dialog" aria-modal="true" aria-label="Felices fiestas de Perfumundo" hidden>
+
+    <div class="xmas-intro-frame">
+        <video class="xmas-intro-video" data-xmas-video
+               src="{% static 'tienda/video/navidad-intro.mp4' %}?v={{ version_estaticos }}"
+               muted playsinline preload="auto"></video>
+
+        <div class="xmas-intro-caption">
+            <p class="xmas-intro-kicker">Perfumundo te desea</p>
+            <h2>Felices fiestas</h2>
+        </div>
+
+        <div class="xmas-intro-controls">
+            <button type="button" class="xmas-intro-btn" data-xmas-sound aria-pressed="false">
+                <span data-xmas-sound-label>🔇 Activar sonido</span>
+            </button>
+            <button type="button" class="xmas-intro-btn xmas-intro-skip" data-xmas-skip>
+                Entrar a la tienda →
+            </button>
+        </div>
+
+        <div class="xmas-intro-progress"><span data-xmas-progress></span></div>
+    </div>
+
+</div>
